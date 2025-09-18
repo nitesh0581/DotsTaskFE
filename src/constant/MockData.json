@@ -1,0 +1,131 @@
+{
+  "results": {
+    "files": [
+      {
+        "id": 1,
+        "type": "file",
+        "subType": "file",
+        "name": "Ravi Kumar Report.pdf",
+        "icon": "📄",
+        "location": "in Files/pdf • Edited 18m ago",
+        "modified": "2025-09-10"
+      },
+      {
+        "id": 2,
+        "type": "file",
+        "subType": "image",
+        "name": "Design Team Mockup.fig",
+        "location": "in Photos • Edited 17m ago",
+        "icon": "🎨",
+        "url": "https://picsum.photos/100/100?random=10",
+        "modified": "2025-09-08"
+      },
+      {
+        "id": 3,
+        "type": "file",
+        "subType": "file",
+        "location": "in Files • Edited 10m ago",
+        "name": "Priya Notes.docx",
+        "icon": "📝",
+        "modified": "2025-09-05"
+      },
+      {
+        "id": 4,
+        "type": "file",
+        "subType": "file",
+        "location": "in Files • Edited 12m ago",
+        "name": "Project Alpha API.pdf",
+        "icon": "📘",
+        "modified": "2025-09-01"
+      },
+      {
+        "id": 5,
+        "type": "file",
+        "subType": "video",
+        "location": "in Video/Assets • Added 12m ago",
+        "name": "Team Standup Summary.avi",
+        "icon": "💬",
+        "modified": "2025-08-20"
+      }
+    ],
+    "people": [
+      {
+        "id": 6,
+        "type": "person",
+        "name": "Ravi Kumar",
+        "avatar": "https://i.pravatar.cc/150?img=3",
+        "role": "Product Manager",
+        "status": "Active now"
+      },
+      {
+        "id": 7,
+        "type": "person",
+        "name": "Priya Mehta",
+        "avatar": "https://i.pravatar.cc/150?img=2",
+        "role": "UI/UX Designer",
+        "status": "Active 1d ago"
+      },
+      {
+        "id": 8,
+        "type": "person",
+        "name": "Project Alpha",
+        "avatar": "https://i.pravatar.cc/150?img=5",
+        "role": "Backend Developer",
+        "status": "Active 2d ago"
+      },
+      {
+        "id": 9,
+        "type": "person",
+        "name": "Design Team",
+        "avatar": "https://i.pravatar.cc/150?img=6",
+        "role": "Visual Designer",
+        "status": "Active last week"
+      },
+      {
+        "id": 10,
+        "type": "person",
+        "name": "Team Standup",
+        "avatar": "https://i.pravatar.cc/150?img=7",
+        "role": "Scrum Master",
+        "status": "Unactivated"
+      }
+    ],
+    "chats": [
+      {
+        "id": 11,
+        "type": "chat",
+        "name": "Ravi Kumar",
+        "lastMessage": "We need to finalize the roadmap.",
+        "time": "Last week"
+      },
+      {
+        "id": 12,
+        "type": "chat",
+        "name": "Priya Mehta",
+        "lastMessage": "Can you share the new design file?",
+        "time": "Yesterday"
+      },
+      {
+        "id": 13,
+        "type": "chat",
+        "name": "Project Alpha",
+        "lastMessage": "Latest API endpoints updated 🚀",
+        "time": "2 days ago"
+      },
+      {
+        "id": 14,
+        "type": "chat",
+        "name": "Design Team",
+        "lastMessage": "Wireframes are ready for review.",
+        "time": "Last week"
+      },
+      {
+        "id": 15,
+        "type": "chat",
+        "name": "Team Standup",
+        "lastMessage": "Don’t forget tomorrow’s release 🎉",
+        "time": "09:30 AM"
+      }
+    ]
+  }
+}

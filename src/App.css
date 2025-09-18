@@ -1,24 +1,16 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.appContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* height: 80vh; */
+  padding: 20vh;
+  overflow-y: scroll;
 }
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.loader {
+  animation: spin 1s linear infinite;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
+@keyframes spin {
   from {
     transform: rotate(0deg);
   }
@@ -26,17 +18,225 @@
     transform: rotate(360deg);
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.searchWrapper {
+  display: flex;
+  align-items: center;
+  width: 70%;
+  background-color: #fff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px -10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0px -4px 6px -2px;
+}
+.searchIconContainer {
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.searchFieldContainer {
+  width: 70%;
+  display: flex;
+}
+.searchFieldContainer input {
+  padding: 15px 0 15px 0;
+  font-size: 24px;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-weight: 400;
+}
+.clearSearch {
+  padding: 15px 10px 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.clearSearch {
+  color: #9e9e9e;
+}
+.clearText {
+  cursor: pointer;
+  width: 20%;
+  display: flex;
+  justify-content: flex-end;
+}
+.clearText span {
+  color: #000;
+  padding-right: 20px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
+/* results css */
+
+.results-container {
+  width: 70%;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+}
+.filterTabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #f2f2f2;
+}
+.tabs-container {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  width: 90%;
+}
+.tab-setting {
+  width: 10%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.tab {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+}
+.tab:hover {
+  cursor: pointer;
+}
+.activeTab {
+  border-bottom: 2px solid #000;
+}
+.tab-count {
+  background-color: #f2f2f2;
+  padding: 5px;
+  border-radius: 5px;
+  color: grey;
+}
+.card-container {
+  padding: 15px;
+  background-color: #fff;
+}
+.cardNameDetailContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: start;
+  margin-left: 10px;
+}
+.card-details {
+  color: #9e9e9e;
+  font-weight: 500;
+  font-size: 15px;
+}
+.imgStatusDotContainer {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #fff;
+  position: relative;
+  left: -12px;
+  bottom: -25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background-color: #f3c500;
+}
+.activeDot {
+  background-color: rgb(22, 227, 22);
+}
+.unactivatedDot {
+  background-color: red;
+}
 .card {
-  padding: 2em;
+  border-bottom: 1.5px solid #f2f2f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.read-the-docs {
-  color: #888;
+.card-left {
+  display: flex;
+  gap: 15px;
+  width: 75%;
+  padding: 15px 10px 15px 10px;
+}
+.card-img-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  max-width: 60px;
+}
+.img-icon {
+  background-color: #f2f2f2;
+  width: 60px;
+  height: 60px;
+}
+.card-img {
+  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  margin-left: 10px;
+}
+.card-right {
+  display: none;
+}
+.card:hover .card-right {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #9e9e9e;
+  width: 25%;
+  gap: 20px;
+  font-size: 20px;
+}
+
+.card-name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card-newtab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tabList {
+  width: 17%;
+  z-index: 2000;
+  /* height: 35vh; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: absolute;
+  top: 225px;
+  right: 290px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 10px;
+  color: #9e9e9e;
+}
+.settingChild-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  font-size: 20px;
+}
+.settingchildleftSide {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.active {
+  color: #000;
 }
