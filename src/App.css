@@ -23,8 +23,7 @@
   align-items: center;
   width: 70%;
   background-color: #fff;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
+  border-radius: 12px;
   box-shadow: rgba(0, 0, 0, 0.1) 0px -10px 15px -3px,
     rgba(0, 0, 0, 0.05) 0px -4px 6px -2px;
 }
@@ -75,17 +74,30 @@
   width: 70%;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
     rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  pointer-events: none; /* prevent interaction when hidden */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
 }
+
+.results-container.show-results {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  height: auto;
+}
+
 .filterTabs {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   border-bottom: 3px solid #f2f2f2;
 }
 .tabs-container {
   background-color: #fff;
   display: flex;
-  align-items: center;
   width: 90%;
 }
 .tab-setting {
@@ -119,6 +131,7 @@
   padding: 15px;
   background-color: #fff;
 }
+
 .cardNameDetailContainer {
   display: flex;
   flex-direction: column;

@@ -7,14 +7,12 @@ import { BsFillChatSquareTextFill } from "react-icons/bs";
 import {} from "react-icons/go";
 
 const Card = ({ item }) => {
-  console.log(item, "itemm");
   const personStatus =
     item && item?.type == "person" && item?.status == "Active now"
       ? "activeDot"
       : item?.status == "Unactivated"
       ? "unactivatedDot"
       : "";
-  const copyLink = item && item?.type == "person" && item?.avtar;
 
   const handleCopyLink = (link) => {
     navigator.clipboard.writeText(link);
@@ -24,6 +22,7 @@ const Card = ({ item }) => {
   const handleOpen = (link) => {
     window.open(link, "_blank", "noopener,noreferrer");
   };
+
   return (
     <div className="card">
       <div className="card-left">
@@ -34,7 +33,7 @@ const Card = ({ item }) => {
         >
           {item?.type == "person" ? (
             <>
-              <img src={item?.avatar} className="card-img" />
+              <img src={item?.url} className="card-img" />
               <div className="imgStatusDotContainer">
                 <div className={`${personStatus} dot`}></div>
               </div>
@@ -64,12 +63,9 @@ const Card = ({ item }) => {
       </div>
       <div className="card-right">
         <div className="card-link">
-          <IoIosLink
-            fontSize={28}
-            onClick={() => handleCopyLink(item?.avatar)}
-          />
+          <IoIosLink fontSize={28} onClick={() => handleCopyLink(item?.url)} />
         </div>
-        <div className="card-newtab" onClick={() => handleOpen(item?.avatar)}>
+        <div className="card-newtab" onClick={() => handleOpen(item?.url)}>
           <RxExternalLink fontSize={28} /> New Tab
         </div>
       </div>

@@ -9,34 +9,64 @@ import { tabsData } from "../constant/constant";
 import Button from "./Button";
 import { LiaToggleOnSolid, LiaToggleOffSolid } from "react-icons/lia";
 import Card from "./Card";
+import SkeletonCard from "./SKeletonCard";
 
 const Search = () => {
+  const [tabData, setTabData] = useState(tabsData);
   const [loading, setLoading] = useState(false);
   const [showActiveTab, setShowActiveTab] = useState(0);
   const [showTabSetting, setShowTabSetting] = useState(false);
   const [text, setText] = useState("");
-  const handleSearch = () => {
-    setLoading(true);
-  };
-  // const handleTabChange = (currTab) => {
-  //   setShowActiveTab(currTab);
-  // };
+
   const handleTabSetting = () => {
     setShowTabSetting(!showTabSetting);
   };
+
+  const filesFiltered = (MockJson?.results?.files || []).filter((file) =>
+    text ? file?.name?.toLowerCase().includes(text.toLowerCase()) : true
+  );
+
+  const peopleFiltered = (MockJson?.results?.people || []).filter((person) =>
+    text ? person?.name?.toLowerCase().includes(text.toLowerCase()) : true
+  );
+
+  const chatsFiltered = (MockJson?.results?.chats || []).filter((chat) =>
+    text ? chat?.name?.toLowerCase().includes(text.toLowerCase()) : true
+  );
+
+  const listFiltered = (MockJson?.results?.list || []).filter((list) =>
+    text ? list?.name?.toLowerCase().includes(text.toLowerCase()) : true
+  );
+  const allFiltered = [...filesFiltered, ...peopleFiltered, ...chatsFiltered];
   const counts = {
-    files: MockJson?.results?.files?.length || 0,
-    people: MockJson?.results?.people?.length || 0,
-    chats: MockJson?.results?.chats?.length || 0,
-    total:
-      (MockJson?.results?.files?.length || 0) +
-      (MockJson?.results?.people?.length || 0) +
-      (MockJson?.results?.chats?.length || 0),
+    0: allFiltered.length,
+    1: filesFiltered.length,
+    2: peopleFiltered.length,
+    3: chatsFiltered.length,
+    4: listFiltered.length,
+  };
+
+  const handleToggle = (tabId) => {
+    setTabData((prev) =>
+      prev?.map((tab) =>
+        tab?.id == tabId ? { ...tab, active: !tab?.active } : tab
+      )
+    );
+  };
+  const handleSearch = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 2000);
   };
 
   return (
-    <div className="appContainer">
-      <div className="searchWrapper">
+    <div className={`appContainer ${text ? "results-active" : ""}`}>
+      <div
+        className="searchWrapper"
+        style={{
+          borderBottomRightRadius: text ? 0 : "",
+          borderBottomLeftRadius: text ? 0 : "",
+        }}
+      >
         <div className="searchIconContainer">
           {loading ? (
             <LuLoaderCircle className="loader" color="#9E9E9E" size={30} />
@@ -45,7 +75,6 @@ const Search = () => {
               color="#9E9E9E"
               size={30}
               style={{ strokeWidth: 1, padding: "0 2px 0 2px" }}
-              onClick={handleSearch}
             />
           )}
         </div>
@@ -53,7 +82,10 @@ const Search = () => {
           <input
             type="text"
             placeholder="Searching is easier"
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              handleSearch();
+              setText(e.target.value);
+            }}
             value={text}
           />
         </div>
@@ -68,23 +100,33 @@ const Search = () => {
           </div>
         )}
       </div>
-      <div className="results-container">
+      {/* {text && ( */}
+      <div
+        className={`results-container ${text ? "show-results" : ""}`}
+        style={{
+          borderTopRightRadius: text ? 0 : "",
+          borderTopLeftRadius: text ? 0 : "",
+        }}
+      >
         <div className="filterTabs">
           <div className="tabs-container">
-            {tabsData &&
-              tabsData?.map(
+            {tabData &&
+              tabData.map(
                 (tab) =>
                   tab?.active && (
                     <Button
                       key={tab?.id}
-                      tab={tab}
-                      total={counts[tab.key] || 0}
+                      tab={{
+                        ...tab,
+                        count: counts[tab.id] ?? 0,
+                      }}
                       setShowActiveTab={setShowActiveTab}
                       showActiveTab={showActiveTab}
                     />
                   )
               )}
           </div>
+
           <div className="tab-setting">
             <Button
               tab={{ icon: IoSettingsOutline }}
@@ -93,8 +135,8 @@ const Search = () => {
             />
             {showTabSetting && (
               <div className="tabList">
-                {tabsData &&
-                  tabsData?.map((tab) => {
+                {tabData &&
+                  tabData?.map((tab) => {
                     const Icon = tab?.icon;
                     return (
                       <>
@@ -121,11 +163,15 @@ const Search = () => {
                                 <LiaToggleOnSolid
                                   fontSize={30}
                                   className="active"
+                                  onClick={() => handleToggle(tab?.id)}
                                 />
                               </div>
                             ) : (
                               <div>
-                                <LiaToggleOffSolid fontSize={30} />
+                                <LiaToggleOffSolid
+                                  fontSize={30}
+                                  onClick={() => handleToggle(tab?.id)}
+                                />
                               </div>
                             )}
                           </div>
@@ -138,11 +184,20 @@ const Search = () => {
           </div>
         </div>
         <div className="card-container">
-          {MockJson &&
-            MockJson?.results &&
-            Object.values(MockJson?.results || {})
-              .flat()
-              .map((item) => <Card key={item.id} item={item} />)}
+          {allFiltered.length === 0 && !loading && (
+            <p style={{ textAlign: "center" }}>No items</p>
+          )}
+          {loading
+            ? Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)
+            : showActiveTab === 0
+            ? allFiltered.map((item) => <Card key={item.id} item={item} />)
+            : showActiveTab === 1
+            ? filesFiltered.map((item) => <Card key={item.id} item={item} />)
+            : showActiveTab === 2
+            ? peopleFiltered.map((item) => <Card key={item.id} item={item} />)
+            : showActiveTab === 3
+            ? chatsFiltered.map((item) => <Card key={item.id} item={item} />)
+            : null}
         </div>
       </div>
     </div>

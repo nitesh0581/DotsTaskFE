@@ -1,7 +1,6 @@
 const Button = ({
   tab,
   showTabSetting,
-  total,
   onclick,
   setShowActiveTab,
   showActiveTab,
@@ -18,8 +17,8 @@ const Button = ({
   const Icon = tab?.icon;
   const isActiveTab =
     tab?.id !== undefined
-      ? showActiveTab === tab?.id // normal tabs
-      : tab?.icon?.name === "IoSettingsOutline" && showTabSetting; // settings button
+      ? showActiveTab === tab?.id
+      : tab?.icon?.name === "IoSettingsOutline" && showTabSetting;
 
   return (
     <div
@@ -48,13 +47,10 @@ const Button = ({
       )}
       <span>
         {tab?.name}{" "}
-        {tab.count != null && (
-          <span className="tab-count">
-            {tab?.name === "All" ? total ?? total : tab.count}
-          </span>
-        )}
+        {tab?.count != null && <span className="tab-count">{tab.count}</span>}
       </span>
     </div>
-  );
+  );  
 };
+
 export default Button;
